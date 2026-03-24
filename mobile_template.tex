@@ -1,0 +1,135 @@
+% Template para PDF mobile (leitura estilo Medium)
+% Compilar com pdflatex
+
+\documentclass[12pt]{article}  % Tamanho de fonte base
+
+% Pacotes essenciais
+\usepackage[utf8]{inputenc}    % Acentuação
+\usepackage[T1]{fontenc}       % Codificação de fontes
+\usepackage{mathpazo}           % Fonte moderna e legível
+\usepackage{microtype}         % Melhora a tipografia
+
+% Dimensões da página (mobile – formato retrato)
+\usepackage[
+    paperwidth=3.5in,          % Largura típica de smartphone
+    paperheight=6.5in,         % Altura proporcional
+    top=0.5in,                 % Margens internas confortáveis
+    bottom=0.5in,
+    left=0.3in,
+    right=0.3in,
+    footskip=0.3in,
+    headsep=0.2in
+]{geometry}
+
+% Espaçamento entre linhas
+\usepackage{setspace}
+\setstretch{1.15}              % Leitura confortável
+
+% Formatação de parágrafos (sem indentação, com espaço entre parágrafos)
+\usepackage{parskip}
+\setlength{\parskip}{0.6\baselineskip}
+\setlength{\parindent}{0pt}
+
+% Suporte a imagens
+\usepackage{graphicx}
+\graphicspath{{./imagens/}}    % Pasta onde as imagens ficam (crie-a)
+
+% Matemática
+\usepackage{amsmath, amssymb, amsthm}
+
+% Links (opcional, mas útil)
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+% Para ajustes finos de quebra de página (evita linhas órfãs/viúvas)
+\widowpenalty=10000
+\clubpenalty=10000
+
+% Cabeçalho discreto estilo blog
+\usepackage{xcolor}          % adicione no preâmbulo (se ainda não tiver)
+\definecolor{blogtitle}{RGB}{70, 130, 200}   % azul suave
+\definecolor{blogsub}{RGB}{100, 100, 100}    % cinza elegante
+
+
+\begin{document}
+
+% Cabeçalho leve e convidativo
+\begin{flushleft}
+    {\Large\color{blogtitle}\textbf{Título}} \\
+    \vspace{0.1em}
+    {\color{blogsub}Subtítulo} \\
+    \vspace{0.2em}
+    {\small Autor \quad | \quad Data}
+    \vspace{0.5em}
+\end{flushleft}
+
+% Se quiser título, descomente as linhas abaixo
+% \title{}
+% \author{}
+% \date{}
+% \maketitle
+
+% ================================
+% Exemplo de conteúdo
+% ================================
+
+\section*{Introdução}
+
+Este é um exemplo de documento \LaTeX\ projetado para ser lido confortavelmente em telas de smartphones, similar ao estilo do Medium. O texto flui com espaçamento adequado, parágrafos separados por espaço (sem indentação) e margens reduzidas.
+
+\subsection*{Matemática}
+
+O template suporta matemática completa. Por exemplo:
+
+\begin{equation}
+    E = mc^2
+\end{equation}
+
+Equações inline: $\int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}$.
+
+Também é possível usar ambientes como \texttt{align*}:
+
+\begin{align*}
+    \nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t} \\
+    \nabla \cdot \mathbf{B} &= 0
+\end{align*}
+
+\subsection*{Inserção de Imagens}
+
+As imagens devem ser colocadas na pasta \texttt{imagens/} (definida em \texttt{\textbackslash graphicspath}). Exemplo:
+
+\begin{figure}[htbp]
+    \centering
+    % Substitua "exemplo.png" por uma imagem sua
+    \includegraphics[width=0.8\linewidth]{exemplo.png}
+    \caption{Legenda da imagem.}
+    \label{fig:exemplo}
+\end{figure}
+
+\subsection*{Listas e Outros Elementos}
+
+\paragraph{Lista não ordenada:}
+\begin{itemize}
+    \item Primeiro item
+    \item Segundo item
+    \begin{itemize}
+        \item Subitem
+    \end{itemize}
+\end{itemize}
+
+\paragraph{Lista ordenada:}
+\begin{enumerate}
+    \item Passo 1
+    \item Passo 2
+\end{enumerate}
+
+\section*{Conclusão}
+
+Este template oferece uma base pronta para produzir PDFs otimizados para leitura mobile. Basta compilar com \texttt{pdflatex} (ou \texttt{lualatex}) para obter o arquivo final.
+
+\end{document}
